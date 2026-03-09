@@ -6,11 +6,12 @@ interface PinModalProps {
   isOpen: boolean
   onClose: () => void
   onSave: (data: { type: PinType; note: string; imageFile?: File }) => void
+  onDelete?: () => void
   initialPin?: Pin | null
   pendingPosition?: { x: number; y: number } | null
 }
 
-export function PinModal({ isOpen, onClose, onSave, initialPin, pendingPosition }: PinModalProps) {
+export function PinModal({ isOpen, onClose, onSave, onDelete, initialPin, pendingPosition }: PinModalProps) {
   const [type, setType] = useState<PinType>(initialPin?.type ?? 'watch')
   const [note, setNote] = useState(initialPin?.note ?? '')
   const [imageFile, setImageFile] = useState<File | null>(null)
@@ -123,24 +124,32 @@ export function PinModal({ isOpen, onClose, onSave, initialPin, pendingPosition 
           </div>
         </div>
 
-        {initialPin && (
-          <p className="text-xs text-slate-500 mt-2">Double-click the pin on the canvas to delete it.</p>
-        )}
-        <div className="flex justify-end gap-2 mt-6">
-          <button
-            type="button"
-            onClick={handleClose}
-            className="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg"
-          >
-            Cancel
-          </button>
-          <button
-            type="button"
-            onClick={handleSave}
-            className="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700"
-          >
-            Save pin
-          </button>
+        <div className="flex items-center justify-between gap-3 mt-6">
+          {initialPin && onDelete && (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="px-3 py-2 text-sm text-red-600 border border-red-200 rounded-lg hover:bg-red-50"
+            >
+              Delete pin
+            </button>
+          )}
+          <div className="ml-auto flex gap-2">
+            <button
+              type="button"
+              onClick={handleClose}
+              className="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleSave}
+              className="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700"
+            >
+              Save pin
+            </button>
+          </div>
         </div>
       </div>
     </div>

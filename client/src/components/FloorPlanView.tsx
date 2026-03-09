@@ -110,6 +110,15 @@ export function FloorPlanView({
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         onSave={handleSavePin}
+        onDelete={
+          editingPin?._id
+            ? async () => {
+                await handleDeletePin(editingPin._id!)
+                setModalOpen(false)
+                setEditingPin(null)
+              }
+            : undefined
+        }
         initialPin={editingPin}
         pendingPosition={pendingPosition ?? undefined}
       />
