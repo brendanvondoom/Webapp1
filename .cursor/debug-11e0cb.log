@@ -1,0 +1,4 @@
+{"sessionId":"11e0cb","runId":"pre-fix","hypothesisId":"H1","location":"server/db.js:8","message":"About to connect to MongoDB","data":{"MONGODB_URI":"mongodb://localhost:27017/inspection","hasEnvVar":false},"timestamp":1771842782261}
+{"sessionId":"11e0cb","runId":"pre-fix","hypothesisId":"H1","location":"server/db.js:10","message":"About to connect to MongoDB","data":{"MONGODB_URI":"mongodb://localhost:27017/inspection","hasEnvVar":false},"timestamp":1771842866486}
+{"sessionId":"11e0cb","runId":"pre-fix","hypothesisId":"H1","location":"server/db.js:10","message":"About to connect to MongoDB","data":{"MONGODB_URI":"mongodb://localhost:27017/inspection","hasEnvVar":false},"timestamp":1771843130767}
+{"sessionId":"11e0cb","runId":"pre-fix","hypothesisId":"H1","location":"server/db.js:10","message":"About to connect to MongoDB","data":{"MONGODB_URI":"mongodb://127.0.0.1:27017/inspection","hasEnvVar":true},"timestamp":1771843296494}
